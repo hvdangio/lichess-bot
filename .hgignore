@@ -1,0 +1,15 @@
+syntax: glob
+.git/
+.github/
+.idea/
+.gitattributes
+source/
+venv/
+__pycache__/
+__init__.py
+TEMP/
+wiki/How-to-Run-lichess-bot.md
+engines/
+lichess_bot_auto_logs/
+config/certs/
+config.yml

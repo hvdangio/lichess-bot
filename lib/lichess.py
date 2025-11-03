@@ -1,5 +1,7 @@
 """Communication with APIs."""
 import json
+import os
+
 import requests
 from urllib.parse import urljoin
 from requests.exceptions import ConnectionError as RequestsConnectionError, HTTPError, ReadTimeout
@@ -15,7 +17,7 @@ from typing import cast
 import chess.engine
 from lib.lichess_types import (UserProfileType, REQUESTS_PAYLOAD_TYPE, GameType, PublicDataType, OnlineType,
                        ChallengeType, TOKEN_TESTS_TYPE, BackoffDetails)
-
+from config import CERT_PATH
 
 ENDPOINTS = {
     "profile": "/api/account",
@@ -139,8 +141,10 @@ class Lichess:
         }
         self.baseUrl = url
         self.session = requests.Session()
+        self.session.verify = CERT_PATH if CERT_PATH and os.path.exists(CERT_PATH) else False
         self.session.headers.update(self.header)
         self.other_session = requests.Session()
+        self.other_session.verify = CERT_PATH if CERT_PATH and os.path.exists(CERT_PATH) else False
         self.set_user_agent("?")
         self.logging_level = logging_level
         self.max_retries = max_retries
